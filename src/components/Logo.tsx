@@ -1,18 +1,14 @@
 import { Link } from "@tanstack/react-router";
+import logo from "@/assets/logo.png";
 
 export function Logo({ variant = "dark" }: { variant?: "dark" | "light" }) {
-  const colorClass = variant === "light" ? "text-cream" : "text-brown-dark";
   return (
-    <Link to="/" className="inline-flex flex-col leading-none">
-      <span
-        className={`font-display text-2xl md:text-[26px] tracking-wide text-gold`}
-        style={{ fontWeight: 600 }}
-      >
-        McClendon Law Office
-      </span>
-      <span className={`text-[10px] uppercase tracking-[0.25em] mt-1 ${colorClass} opacity-60`}>
-        Logo coming soon
-      </span>
+    <Link to="/" className="inline-flex items-center" aria-label="McClendon Law Office — Home">
+      <img
+        src={logo}
+        alt="McClendon Law Office"
+        className={`h-14 md:h-16 w-auto ${variant === "light" ? "brightness-0 invert" : ""}`}
+      />
     </Link>
   );
 }
